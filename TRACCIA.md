@@ -127,7 +127,16 @@ const session = {
 - Niente flag `ignore` nell'effetto di caricamento (scelta del 27/11/2026): con `[]` parte una sola volta in produzione e il doppio avvio di `StrictMode` produce due risposte identiche, quindi non c'è *race condition*. Da aggiungere se l'effetto avrà dipendenze.
 - Regole in `src/utils/trophyRules.js`: un oggetto non esportato indicizzato per `id` e la funzione esportata `isTrophyUnlocked(trophy, sessions)`, che restituisce `false` con un `console.warn` se l'id non ha regola. `isCompleted` e `createSession` sono in `src/utils/sessions.js`.
 - Trofei nuovi in `"Finish"`: sbloccati con tutte le sessioni e non con `sessions.slice(0, -1)`. Calcolati nel componente `NewTrophies` (fatto il 27/11/2026), che legge il Context: così `Result` resta di sola presentazione. Senza trofei nuovi restituisce `null` (niente messaggio «Nessun trofeo nuovo», che sarebbe rumore per chi li ha già tutti) e non ha un titolo proprio, per scelta. Le card sono `TrophyCard` in `src/components/`, condivisa con `TrophiesPage`; l'icona arriva come stringa dal JSON e passa da una mappa verso i componenti `lucide-react`.
+- `TrophiesPage` (fatto il 27/11/2026): titolo «Trofei» fisso in tutti gli stati, poi un solo contenuto scelto con `if`/`else if`/`else`: `loading` → `<p role="status">`, `error` → `<p role="alert">` (messaggio nella costante `ERROR_MESSAGE` del Provider), altrimenti `<ul>` di `TrophyCard` con `active={isTrophyUnlocked(trophy, sessions)}`. La casa resta visibile anche in caso di errore, perché la condizione riguarda solo il contenuto di `<main>`.
+- Trofeo bloccato: icona grigia e lucchetto `Lock` con `aria-label="Bloccato"`, così l'informazione non passa solo dal colore. Le icone `lucide-react` ricevono `aria-hidden="true"` se non hanno una prop `aria-*`, `role` o `title`: una prop `ariaLabel` (nome usato dai componenti propri come `IconLink`) le avrebbe lasciate nascoste.
+- Da fare: `isHidden` (trofei segreti).
 - La gamification si fa per ultima, dopo timer e responsive.
+
+### Audio (deciso il 30/11/2026)
+
+- Riferimento alla meditazione scelto: solo un suono di pioggia, che suona in `"Meditation"` e si ferma in `"Pause"`. Attenzione: la traccia cita «immagini, testo ecc…», quindi il solo audio copre il requisito in modo debole; valutare una frase o un'immagine durante il timer.
+- File: `public/media/rain.mp3`, MP3 128 kbps, un minuto ricavato dalla registrazione originale (dal secondo 20, con 3 s di dissolvenza incrociata tra fine e inizio per un loop senza stacchi), circa 1 MB. Il WAV originale (104 MB) resta fuori dal repository: GitHub rifiuta i file oltre 100 MB.
+- Fonte: «20260531 Raining in Bangkok 01» di kijjaz — https://freesound.org/s/856405/ — licenza Creative Commons 0 (CC0). L'attribuzione non è obbligatoria, ma è indicata qui e nei metadati del file.
 
 ### Da ripassare
 
