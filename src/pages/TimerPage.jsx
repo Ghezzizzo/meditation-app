@@ -1,4 +1,4 @@
-import { House } from "lucide-react";
+import { House, VolumeOff, Volume2 } from "lucide-react";
 import { useState, useEffect, useRef, useContext } from "react";
 import IdleControls from "../components/TimerPage/IdleControls";
 import MeditationControls from "../components/TimerPage/MeditationControls";
@@ -11,6 +11,7 @@ import DurationPicker from "../components/TimerPage/DurationPicker";
 import { minToMs } from "../utils/time";
 import { createSession } from "../utils/sessions";
 import { MeditationAppContext } from "../context/MeditationAppContext";
+import IconButton from "../components/IconButton";
 
 const DEFAULT_DURATION = minToMs(5);
 
@@ -20,10 +21,26 @@ function TimerPage() {
   const [restart, setRestart] = useState(0);
   const [pause, setPause] = useState(0);
   const [durationMs, setDurationMs] = useState(DEFAULT_DURATION);
+  const [isMuted, setIsMuted] = useState(false);
 
   const startTimeRef = useRef(null);
+  const rainRef = useRef(null);
   const sessionRef = useRef({ phase: "Idle", session: {} });
   const { addSession } = useContext(MeditationAppContext);
+
+  useEffect(() => {
+    const audio = rainRef.current;
+    if (!audio) return;
+
+    if (phase === "Meditation" && !isMuted) {
+      audio.volume = 0.4;
+      audio.play().catch((err) => {
+        console.warn("Audio bloccato:", err);
+      });
+    } else {
+      audio.pause();
+    }
+  }, [phase, isMuted]);
 
   useEffect(() => {
     if (phase !== "Meditation") return;
@@ -142,10 +159,23 @@ function TimerPage() {
 
   return (
     <div className="relative">
-      <header className="absolute top-0 left-0 p-6">
-        <IconLink to="/" ariaLabel="Home" border={false}>
-          <House />
-        </IconLink>
+      <audio ref={rainRef} src="/media/rain.mp3" loop preload="auto" />
+      <header>
+        <div className="absolute top-0 left-0 p-6">
+          <IconLink to="/" ariaLabel="Home" border={false}>
+            <House />
+          </IconLink>
+        </div>
+        <div className="absolute top-0 right-0 p-6">
+          <IconButton
+            onClick={() => setIsMuted((prev) => !prev)}
+            ariaPressed={isMuted}
+            ariaLabel="Volume spento"
+            border={false}
+          >
+            {isMuted ? <VolumeOff /> : <Volume2 />}
+          </IconButton>
+        </div>
       </header>
       <main className="flex min-h-svh flex-col items-center justify-center px-4 text-center">
         {showPhase()}
