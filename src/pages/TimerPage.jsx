@@ -8,6 +8,7 @@ import Timer from "../components/TimerPage/Timer";
 import IconLink from "../components/IconLink";
 import Result from "../components/TimerPage/Result";
 import DurationPicker from "../components/TimerPage/DurationPicker";
+import MeditationPrompt from "../components/TimerPage/MeditationPrompt";
 import { minToMs } from "../utils/time";
 import { createSession } from "../utils/sessions";
 import { MeditationAppContext } from "../context/MeditationAppContext";
@@ -122,6 +123,7 @@ function TimerPage() {
       case "Meditation":
         return (
           <div className="flex flex-col">
+            <MeditationPrompt elapsedMs={elapsedMs} />
             <Timer durationMs={durationMs} elapsedMs={elapsedMs} />
             <MeditationControls
               onPause={handlePause}
@@ -132,6 +134,7 @@ function TimerPage() {
       case "Pause":
         return (
           <div className="flex flex-col">
+            <p className="text-xl text-primary font-bold mb-4">Pausa</p>
             <Timer durationMs={durationMs} elapsedMs={elapsedMs} />
             <PauseControls onResume={handleStart} onEnd={handleFinish} />
           </div>

@@ -40,7 +40,7 @@ Anche se il sito web che creerai non è complesso, sarebbe meglio utilizzare alc
 | ---------------------------------------------- | ------------ | -------- |
 | Timer impostabile dall'utente                  | sì           | fatto    |
 | Pausa e ripresa del timer                      | sì           | fatto    |
-| Riferimenti alla meditazione (immagini, testi) | sì           | da fare  |
+| Riferimenti alla meditazione (immagini, testi) | sì           | in corso |
 | UI/UX semplice                                 | sì           | in corso |
 | Struttura dell'app organizzata                 | sì           | in corso |
 | Design responsive                              | sì           | in corso |
@@ -79,7 +79,8 @@ main.jsx
         │   │   ├── DurationPicker
         │   │   ├── Timer         (cerchio che si svuota)
         │   │   ├── Controls      (pulsanti della fase)
-        │   │   └── Ambience      (immagini e suoni)
+        │   │   ├── Result / NewTrophies
+        │   │   └── <audio>       (pioggia; nessun componente Ambience per ora)
         │   └── TrophiesPage
         └── Footer
 ```
@@ -88,7 +89,7 @@ I nomi dei sottocomponenti di `TimerPage` sono provvisori. La selezione e il tim
 
 ### Fasi di `TimerPage`
 
-| Fase           | Pulsanti (oltre alla casa)  | Evento         | Fase successiva                               |
+| Fase           | Pulsanti (oltre a casa e volume) | Evento         | Fase successiva                               |
 | -------------- | --------------------------- | -------------- | --------------------------------------------- |
 | `"Idle"`       | Avvia                       | Avvia          | `"Meditation"`                                |
 | `"Meditation"` | Ricomincia, Pausa           | Ricomincia     | `"Meditation"` (tempo da zero, stessa durata) |
@@ -137,6 +138,11 @@ const session = {
 - Riferimento alla meditazione scelto: solo un suono di pioggia, che suona in `"Meditation"` e si ferma in `"Pause"`. Attenzione: la traccia cita «immagini, testo ecc…», quindi il solo audio copre il requisito in modo debole; valutare una frase o un'immagine durante il timer.
 - File: `public/media/rain.mp3`, MP3 128 kbps, un minuto ricavato dalla registrazione originale (dal secondo 20, con 3 s di dissolvenza incrociata tra fine e inizio per un loop senza stacchi), circa 1 MB. Il WAV originale (104 MB) resta fuori dal repository: GitHub rifiuta i file oltre 100 MB.
 - Fonte: «20260531 Raining in Bangkok 01» di kijjaz — https://freesound.org/s/856405/ — licenza Creative Commons 0 (CC0). L'attribuzione non è obbligatoria, ma è indicata qui e nei metadati del file.
+- Implementazione (fatta il 30/11/2026, commit `72b9941`): un `<audio loop preload="auto">` sempre montato in `TimerPage`, fuori da `showPhase()`, collegato a `rainRef`. Un effetto con `[phase, isMuted]` chiama `play()` se `phase === "Meditation" && !isMuted`, altrimenti `pause()`; `play()` restituisce una Promise, rifiutata se il browser blocca l'audio, e il `.catch` la gestisce con un `console.warn`. Volume 0,4.
+- Nessuno stato «sta suonando»: si ricava da `phase` (_avoid redundant state_), così la pioggia segue da sola Avvia, Pausa, Riprendi, Termina e fine automatica; con Ricomincia la fase resta `"Meditation"` e la pioggia continua. Uscendo dalla pagina l'elemento viene smontato e si ferma.
+- Pulsante del volume nell'`<header>`, a destra (casa a sinistra), disponibile in tutte le fasi (WCAG 1.4.2, controllo dell'audio). `isMuted` è invece uno stato vero, perché è una scelta dell'utente non ricavabile da altro.
+- Accessibilità: etichetta fissa «Volume spento» con `aria-pressed={isMuted}`, così «premuto» ha un solo significato. `IconButton` accetta la prop `ariaPressed` **senza valore predefinito**: se non è passata vale `undefined`, React non scrive l'attributo e gli altri pulsanti non diventano interruttori.
+- Da verificare: autoplay su Safari per iPhone (`play()` parte nell'effetto subito dopo il clic; se bloccato, chiamarlo nel gestore di Avvia). Da decidere: una frase o un'immagine durante il timer, per coprire bene il requisito.
 
 ### Da ripassare
 
