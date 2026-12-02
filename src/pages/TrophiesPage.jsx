@@ -4,6 +4,7 @@ import { MeditationAppContext } from "../context/MeditationAppContext";
 import { TrophyCard } from "../components/TrophyCard";
 import { House } from "lucide-react";
 import IconLink from "../components/IconLink";
+import Header from "../components/Header/Header";
 
 function TrophiesPage() {
   const { sessions, trophies, loading, error } =
@@ -30,7 +31,7 @@ function TrophiesPage() {
     );
   else
     content = (
-      <ul>
+      <ul className="flex w-full flex-wrap justify-center gap-6 mt-6">
         {trophies.map((trophy) => (
           <li key={trophy.id}>
             <TrophyCard
@@ -47,15 +48,15 @@ function TrophiesPage() {
     );
 
   return (
-    <div className="relative">
-      <header className="absolute top-0 left-0 p-6">
+    <div className="min-h-svh flex flex-col">
+      <Header>
         <IconLink to="/" ariaLabel="Home" border={false}>
           <House />
         </IconLink>
-      </header>
+      </Header>
 
-      <main className="flex min-h-svh flex-col items-center px-4 text-center">
-        <h1 className="mt-12 text-4xl text-primary font-bold tracking-tight sm:text-6xl">
+      <main className="flex-1 flex flex-col items-center p-6 text-center">
+        <h1 className=" text-4xl text-primary font-bold tracking-tight sm:text-6xl">
           Trofei
         </h1>
         {content}

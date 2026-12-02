@@ -13,17 +13,21 @@ function NewTrophies() {
   );
   if (newTrophies.length === 0) return null;
   return (
-    <div>
-      {newTrophies.map((trophy) => (
-        <TrophyCard
-          key={trophy.id}
-          title={trophy.title}
-          description={trophy.description}
-          icon={trophy.icon}
-          rarity={trophy.rarity}
-          rarityText={trophy.rarityText}
-        />
-      ))}
+    <div className="flex flex-col items-center justify-center">
+      <h2 className="text-primary font-semibold text-sm">Trofei sbloccati</h2>
+      <div className="flex flex-wrap p-2 gap-2 justify-center">
+        {newTrophies.map((trophy) => (
+          <TrophyCard
+            key={trophy.id}
+            title={trophy.title}
+            description={trophy.description}
+            icon={trophy.icon}
+            rarity={trophy.rarity}
+            rarityText={trophy.rarityText}
+            newTrophy={true}
+          />
+        ))}
+      </div>
     </div>
   );
 }

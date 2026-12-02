@@ -17,7 +17,7 @@ function DurationPicker({ onSelect, value }) {
               key={duration}
               aria-pressed={isPressed}
               onClick={() => onSelect(minToMs(duration))}
-              className="aria-pressed:bg-primary aria-pressed:text-secondary hover:bg-secondary text-primary font-semibold py-2 px-2 border border-primary rounded-2xl shadow text-md sm:text-xl"
+              className="aria-pressed:bg-primary aria-pressed:text-secondary hover:bg-secondary text-primary font-semibold py-2 px-2 border border-primary rounded-2xl shadow text-sm sm:text-xl"
             >
               {`${duration} min`}
             </button>

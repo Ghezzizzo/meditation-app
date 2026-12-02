@@ -10,23 +10,15 @@ const ICON_MAP = {
 const RARITY_STYLES = {
   common: {
     badge: "bg-slate-100 text-slate-700 border-slate-200",
-    iconBg: "bg-slate-100 text-slate-600",
-    borderHover: "hover:border-slate-300",
   },
   rare: {
     badge: "bg-blue-50 text-blue-700 border-blue-200",
-    iconBg: "bg-blue-100 text-blue-600",
-    borderHover: "hover:border-blue-300",
   },
   epic: {
     badge: "bg-purple-50 text-purple-700 border-purple-200",
-    iconBg: "bg-purple-100 text-purple-600",
-    borderHover: "hover:border-purple-300",
   },
   hidden: {
     badge: "bg-amber-50 text-amber-700 border-amber-300",
-    iconBg: "bg-amber-100 text-amber-600",
-    borderHover: "hover:border-amber-400",
   },
 };
 
@@ -37,43 +29,49 @@ export function TrophyCard({
   rarity = "common",
   rarityText = "Comune",
   active = false,
+  newTrophy = false,
 }) {
   const style = RARITY_STYLES[rarity.toLowerCase()] || RARITY_STYLES.common;
   const IconComponent =
     (typeof icon === "string" ? ICON_MAP[icon.toLowerCase()] : icon) || Trophy;
 
+  if (newTrophy) {
+    return (
+      <div className="min-w-20 flex flex-col items-center justify-center">
+        <IconComponent
+          className="h-7 w-7 text-primary bg-background rounded-full p-1  ring-1 ring-primary ring-inset"
+          strokeWidth={2}
+        />
+        <h3 className="font-medium text-xs text-primary">{title}</h3>
+      </div>
+    );
+  }
   return (
-    <div
-      className={`flex items-center gap-4 rounded-2xl border border-foreground bg-background p-3 my-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${style.borderHover}`}
-    >
+    <div className="w-32 h-full flex flex-col items-center rounded-2xl bg-background relative">
       <IconComponent
-        className={`h-8 w-8 ${active ? "text-primary bg-secondary" : "text-gray-400 bg-gray-200"} rounded-full p-1`}
+        className={`h-10 w-10 ${active ? "text-primary bg-secondary" : "text-gray-400 bg-gray-200"} rounded-md p-2  absolute -top-5 left-1/2 -translate-x-1/2 ring-2 ring-primary ring-inset`}
         strokeWidth={2}
       />
 
-      <div className="flex-1">
-        <div className="mb-1 flex items-center justify-between gap-2">
-          <div className="flex items-center">
-            <h3 className="font-bold text-primary">{title}</h3>
+      <div className="w-full min-h-18 flex flex-1 justify-center items-center rounded-t-lg ring-2 ring-primary bg-primary-light">
+        {active ? (
+          <h3 className="font-bold text-secondary">{title}</h3>
+        ) : (
+          <Lock aria-label="Bloccato" className="w-5 h-5  text-secondary" />
+        )}
+      </div>
 
-            {active ? null : (
-              <Lock
-                aria-label="Bloccato"
-                className="w-3 h-3 ml-2 text-primary"
-              />
-            )}
-          </div>
-
-          <span
-            className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${style.badge}`}
-          >
-            {rarityText}
-          </span>
+      <div className=" flex flex-1 flex-col bg-background rounded-b-lg ring-2 ring-primary items-center pb-3">
+        <div className="min-h-17 flex justify-center items-center p-2">
+          <p className=" font-medium text-xs text-primary-light">
+            {description}
+          </p>
         </div>
-
-        <p className="text-sm leading-relaxed text-primary-light">
-          {description}
-        </p>
+        <span
+          className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold capitalize ${style.badge}`}
+        >
+          {rarityText}
+        </span>
       </div>
     </div>
   );

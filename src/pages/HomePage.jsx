@@ -1,17 +1,20 @@
 import { Link } from "react-router";
 import { Trophy } from "lucide-react";
 import IconLink from "../components/IconLink";
+import Header from "../components/Header/Header";
 
 function HomePage() {
   return (
-    <div className="relative">
-      <header className="absolute top-0 right-0 p-6">
-        <IconLink to="/trophies" ariaLabel="Trofei">
-          <Trophy />
-        </IconLink>
-      </header>
+    <div className="min-h-svh flex flex-col">
+      <Header>
+        <div className="ml-auto">
+          <IconLink to="/trophies" ariaLabel="Trofei">
+            <Trophy />
+          </IconLink>
+        </div>
+      </Header>
 
-      <main className="flex min-h-svh flex-col items-center justify-center px-4 text-center">
+      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
         <h1 className="text-4xl text-primary font-bold tracking-tight sm:text-6xl">
           Meditiamo
         </h1>

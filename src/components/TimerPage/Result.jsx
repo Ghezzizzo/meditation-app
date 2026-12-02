@@ -6,7 +6,7 @@ import NewTrophies from "./NewTrophies";
 function Result({ durationMs, elapsedMs, pause, restart }) {
   const complete = isCompleted({ durationMs, elapsedMs }) ? "Sì" : "No";
   return (
-    <div>
+    <div className="max-w-66">
       <NewTrophies />
       <div className=" p-6 border border-primary rounded-md shadow-xs mb-4">
         <h1 className="mb-4 text-xl font-bold text-primary">

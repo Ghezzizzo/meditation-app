@@ -6,6 +6,7 @@ import FinishControls from "../components/TimerPage/FinishControls";
 import PauseControls from "../components/TimerPage/PauseControls";
 import Timer from "../components/TimerPage/Timer";
 import IconLink from "../components/IconLink";
+import Header from "../components/Header/Header";
 import Result from "../components/TimerPage/Result";
 import DurationPicker from "../components/TimerPage/DurationPicker";
 import MeditationPrompt from "../components/TimerPage/MeditationPrompt";
@@ -161,15 +162,15 @@ function TimerPage() {
   }
 
   return (
-    <div className="relative">
+    <div className="min-h-svh flex flex-col">
       <audio ref={rainRef} src="/media/rain.mp3" loop preload="auto" />
-      <header>
-        <div className="absolute top-0 left-0 p-6">
+      <Header>
+        <div>
           <IconLink to="/" ariaLabel="Home" border={false}>
             <House />
           </IconLink>
         </div>
-        <div className="absolute top-0 right-0 p-6">
+        <div className="ml-auto">
           <IconButton
             onClick={() => setIsMuted((prev) => !prev)}
             ariaPressed={isMuted}
@@ -179,8 +180,8 @@ function TimerPage() {
             {isMuted ? <VolumeOff /> : <Volume2 />}
           </IconButton>
         </div>
-      </header>
-      <main className="flex min-h-svh flex-col items-center justify-center px-4 text-center">
+      </Header>
+      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
         {showPhase()}
       </main>
     </div>
