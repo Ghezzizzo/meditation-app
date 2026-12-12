@@ -16,5 +16,23 @@
     "rarity": "common",
     "rarityText": "Comune",
     "isHidden": false
+  },
+  {
+    "id": "firstRestart",
+    "title": "Ricomincia",
+    "icon": "rotateccw",
+    "description": "Fai ricominciare una sessione e completala",
+    "rarity": "common",
+    "rarityText": "Comune",
+    "isHidden": false
+  },
+  {
+    "id": "sixSeven",
+    "title": "67",
+    "icon": "chessqueen",
+    "description": "Hai chiuso la sessione dopo esattamente 67 secondi",
+    "rarity": "hidden",
+    "rarityText": "Nascosto",
+    "isHidden": true
   }
 ]

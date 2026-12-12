@@ -1,10 +1,21 @@
-import { Baby, Trophy, FastForward, Lock } from "lucide-react";
+import NewTrophyRing from "./NewTrophyRing";
+import {
+  Baby,
+  QuestionMark,
+  FastForward,
+  Lock,
+  RotateCcw,
+  ChessQueen,
+  Trophy,
+} from "lucide-react";
 
 // Mappa tra la stringa del JSON e il componente Lucide
 const ICON_MAP = {
   baby: Baby,
   trophy: Trophy,
   fastforward: FastForward,
+  rotateccw: RotateCcw,
+  chessqueen: ChessQueen,
 };
 
 const RARITY_STYLES = {
@@ -30,22 +41,20 @@ export function TrophyCard({
   rarityText = "Comune",
   active = false,
   newTrophy = false,
+  isHidden = false,
 }) {
   const style = RARITY_STYLES[rarity.toLowerCase()] || RARITY_STYLES.common;
-  const IconComponent =
-    (typeof icon === "string" ? ICON_MAP[icon.toLowerCase()] : icon) || Trophy;
+  const isSecretLocked = isHidden && !active;
+
+  const IconComponent = isSecretLocked
+    ? QuestionMark
+    : (typeof icon === "string" ? ICON_MAP[icon.toLowerCase()] : icon) ||
+      Trophy;
 
   if (newTrophy) {
-    return (
-      <div className="min-w-20 flex flex-col items-center justify-center">
-        <IconComponent
-          className="h-7 w-7 text-primary bg-background rounded-full p-1  ring-1 ring-primary ring-inset"
-          strokeWidth={2}
-        />
-        <h3 className="font-medium text-xs text-primary">{title}</h3>
-      </div>
-    );
+    return <NewTrophyRing title={title} IconComponent={IconComponent} />;
   }
+
   return (
     <div className="w-32 h-full flex flex-col items-center rounded-2xl bg-background relative">
       <IconComponent
@@ -61,10 +70,17 @@ export function TrophyCard({
         )}
       </div>
 
-      <div className=" flex flex-1 flex-col bg-background rounded-b-lg ring-2 ring-primary items-center pb-3">
+      <div className="w-full flex flex-1 flex-col bg-background rounded-b-lg ring-2 ring-primary items-center pb-3">
         <div className="min-h-17 flex justify-center items-center p-2">
           <p className=" font-medium text-xs text-primary-light">
-            {description}
+            {isSecretLocked ? (
+              <>
+                <span aria-hidden={true}>???</span>
+                <span className="sr-only">trofeo segreto</span>
+              </>
+            ) : (
+              description
+            )}
           </p>
         </div>
         <span

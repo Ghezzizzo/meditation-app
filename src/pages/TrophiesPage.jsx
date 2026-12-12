@@ -41,6 +41,7 @@ function TrophiesPage() {
               rarity={trophy.rarity}
               rarityText={trophy.rarityText}
               active={isTrophyUnlocked(trophy, sessions)}
+              isHidden={trophy.isHidden}
             />
           </li>
         ))}
