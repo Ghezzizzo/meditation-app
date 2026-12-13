@@ -4,11 +4,17 @@ import { MeditationAppContext } from "../context/MeditationAppContext";
 import { TrophyCard } from "../components/TrophyCard";
 import { House } from "lucide-react";
 import IconLink from "../components/IconLink";
-import Header from "../components/Header/Header";
+import Layout from "../components/Layout";
 
 function TrophiesPage() {
   const { sessions, trophies, loading, error } =
     useContext(MeditationAppContext);
+
+  const homeButton = (
+    <IconLink to="/" ariaLabel="Home" border={false}>
+      <House />
+    </IconLink>
+  );
 
   let content;
   if (loading)
@@ -49,20 +55,12 @@ function TrophiesPage() {
     );
 
   return (
-    <div className="min-h-svh flex flex-col">
-      <Header>
-        <IconLink to="/" ariaLabel="Home" border={false}>
-          <House />
-        </IconLink>
-      </Header>
-
-      <main className="flex-1 flex flex-col items-center p-6 text-center">
-        <h1 className=" text-4xl text-primary font-bold tracking-tight sm:text-6xl">
-          Trofei
-        </h1>
-        {content}
-      </main>
-    </div>
+    <Layout left={homeButton} centered={false}>
+      <h1 className=" text-4xl text-primary font-bold tracking-tight sm:text-6xl">
+        Trofei
+      </h1>
+      {content}
+    </Layout>
   );
 }
 

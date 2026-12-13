@@ -6,7 +6,6 @@ import FinishControls from "../components/TimerPage/FinishControls";
 import PauseControls from "../components/TimerPage/PauseControls";
 import Timer from "../components/TimerPage/Timer";
 import IconLink from "../components/IconLink";
-import Header from "../components/Header/Header";
 import Result from "../components/TimerPage/Result";
 import DurationPicker from "../components/TimerPage/DurationPicker";
 import MeditationPrompt from "../components/TimerPage/MeditationPrompt";
@@ -14,6 +13,7 @@ import { minToMs } from "../utils/time";
 import { createSession } from "../utils/sessions";
 import { MeditationAppContext } from "../context/MeditationAppContext";
 import IconButton from "../components/IconButton";
+import Layout from "../components/Layout";
 
 const DEFAULT_DURATION = minToMs(5);
 
@@ -29,6 +29,23 @@ function TimerPage() {
   const rainRef = useRef(null);
   const sessionRef = useRef({ phase: "Idle", session: {} });
   const { addSession } = useContext(MeditationAppContext);
+
+  const homeButton = (
+    <IconLink to="/" ariaLabel="Home" border={false}>
+      <House />
+    </IconLink>
+  );
+
+  const muteButton = (
+    <IconButton
+      onClick={() => setIsMuted((prev) => !prev)}
+      ariaPressed={isMuted}
+      ariaLabel="Volume spento"
+      border={false}
+    >
+      {isMuted ? <VolumeOff /> : <Volume2 />}
+    </IconButton>
+  );
 
   useEffect(() => {
     const audio = rainRef.current;
@@ -162,29 +179,10 @@ function TimerPage() {
   }
 
   return (
-    <div className="min-h-svh flex flex-col">
+    <Layout left={homeButton} right={muteButton}>
       <audio ref={rainRef} src="/media/rain.mp3" loop preload="auto" />
-      <Header>
-        <div>
-          <IconLink to="/" ariaLabel="Home" border={false}>
-            <House />
-          </IconLink>
-        </div>
-        <div className="ml-auto">
-          <IconButton
-            onClick={() => setIsMuted((prev) => !prev)}
-            ariaPressed={isMuted}
-            ariaLabel="Volume spento"
-            border={false}
-          >
-            {isMuted ? <VolumeOff /> : <Volume2 />}
-          </IconButton>
-        </div>
-      </Header>
-      <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-        {showPhase()}
-      </main>
-    </div>
+      {showPhase()}
+    </Layout>
   );
 }
 
