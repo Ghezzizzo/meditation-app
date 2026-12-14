@@ -14,7 +14,7 @@ function NewTrophies() {
   if (newTrophies.length === 0) return null;
   return (
     <div className="flex flex-col items-center justify-center">
-      <h2 className="text-primary font-semibold text-sm">Trofei sbloccati</h2>
+      <p className="text-primary font-semibold text-sm">Trofei sbloccati</p>
       <div className="flex flex-wrap p-2 gap-2 justify-center">
         {newTrophies.map((trophy) => (
           <TrophyCard

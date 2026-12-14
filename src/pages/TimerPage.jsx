@@ -141,6 +141,7 @@ function TimerPage() {
       case "Meditation":
         return (
           <div className="flex flex-col">
+            <h1 className="sr-only">Timer di meditazione</h1>
             <MeditationPrompt elapsedMs={elapsedMs} />
             <Timer durationMs={durationMs} elapsedMs={elapsedMs} />
             <MeditationControls
@@ -152,7 +153,7 @@ function TimerPage() {
       case "Pause":
         return (
           <div className="flex flex-col">
-            <p className="text-xl text-primary font-bold mb-4">Pausa</p>
+            <h1 className="text-xl text-primary font-bold mb-4">Pausa</h1>
             <Timer durationMs={durationMs} elapsedMs={elapsedMs} />
             <PauseControls onResume={handleStart} onEnd={handleFinish} />
           </div>

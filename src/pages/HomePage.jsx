@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Trophy } from "lucide-react";
 import IconLink from "../components/IconLink";
 import Layout from "../components/Layout";
+import PageTitle from "../components/PageTitle";
 
 function HomePage() {
   const trophyButton = (
@@ -12,9 +13,7 @@ function HomePage() {
 
   return (
     <Layout right={trophyButton}>
-      <h1 className="text-4xl text-primary font-bold tracking-tight sm:text-6xl">
-        Meditiamo
-      </h1>
+      <PageTitle>Meditiamo</PageTitle>
       <p className="mt-4 max-w-xl text-lg ">
         Una semplice app che conta il tempo trascorso a meditare
       </p>

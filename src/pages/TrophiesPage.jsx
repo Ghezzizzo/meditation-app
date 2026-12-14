@@ -5,6 +5,7 @@ import { TrophyCard } from "../components/TrophyCard";
 import { House } from "lucide-react";
 import IconLink from "../components/IconLink";
 import Layout from "../components/Layout";
+import PageTitle from "../components/PageTitle";
 
 function TrophiesPage() {
   const { sessions, trophies, loading, error } =
@@ -56,9 +57,7 @@ function TrophiesPage() {
 
   return (
     <Layout left={homeButton} centered={false}>
-      <h1 className=" text-4xl text-primary font-bold tracking-tight sm:text-6xl">
-        Trofei
-      </h1>
+      <PageTitle>Trofei</PageTitle>
       {content}
     </Layout>
   );

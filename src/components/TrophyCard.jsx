@@ -64,7 +64,7 @@ export function TrophyCard({
 
       <div className="w-full min-h-18 flex flex-1 justify-center items-center rounded-t-lg ring-2 ring-primary bg-primary-light">
         {active ? (
-          <h3 className="font-bold text-secondary">{title}</h3>
+          <p className="font-bold text-secondary">{title}</p>
         ) : (
           <Lock aria-label="Bloccato" className="w-5 h-5  text-secondary" />
         )}

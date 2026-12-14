@@ -1,13 +1,12 @@
 import { minToMs } from "../../utils/time";
+import PageTitle from "../PageTitle";
 
 const DURATION_MINUTES = [1, 2, 3, 5, 10, 15, 20, 30, 60];
 
 function DurationPicker({ onSelect, value }) {
   return (
     <div className="flex flex-col min-h-full">
-      <h1 className="text-4xl text-primary font-bold tracking-tight sm:text-6xl">
-        Seleziona timer
-      </h1>
+      <PageTitle>Seleziona timer</PageTitle>
       <div className="grid grid-cols-3 gap-4 p-6">
         {DURATION_MINUTES.map((duration) => {
           const isPressed = value === minToMs(duration);
